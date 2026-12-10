@@ -1,0 +1,62 @@
+[YAML]
+# OpenClash v0.48.002 | AI-US
++proxy-groups:
+  - name: AI-US
+    type: url-test
+    include-all: true
+    filter: '(?i)(🇺🇸|美国|美國|United[ _-]?States|(^|[^a-z])USA?([^a-z]|$)|^America$|洛杉矶|洛杉磯|Los Angeles|纽约|紐約|New York|硅谷|矽谷|Silicon Valley|圣何塞|聖何塞|San Jose|西雅图|西雅圖|Seattle|芝加哥|Chicago|达拉斯|達拉斯|Dallas|旧金山|舊金山|San Francisco|迈阿密|邁阿密|Miami|波士顿|波士頓|Boston|华盛顿|華盛頓|Washington|拉斯维加斯|Las Vegas|凤凰城|Phoenix|亚特兰大|Atlanta|圣克拉拉|Santa Clara)'
+    exclude-filter: '(?i)(官网|官網|流量|套餐|剩余|剩餘|到期|过期|過期|重置|订阅|訂閱|Expire|Traffic|Reset|直连|直連|DIRECT|REJECT)'
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    timeout: 5000
+    tolerance: 50
+    lazy: false
+    expected-status: 204
+
++rules:
+  # Gemini / AI Studio / NotebookLM / Antigravity / Google 登录及公共服务
+  - DOMAIN-SUFFIX,google.com,AI-US
+  - DOMAIN-SUFFIX,googleapis.com,AI-US
+  - DOMAIN-SUFFIX,googleusercontent.com,AI-US
+  - DOMAIN-SUFFIX,gstatic.com,AI-US
+  - DOMAIN-SUFFIX,ai.google.dev,AI-US
+  - DOMAIN-SUFFIX,gemini.google,AI-US
+  - DOMAIN-SUFFIX,deepmind.google,AI-US
+  - DOMAIN-SUFFIX,deepmind.com,AI-US
+  - DOMAIN-SUFFIX,notebooklm.google,AI-US
+  - DOMAIN-SUFFIX,antigravity.google,AI-US
+  # ChatGPT / Codex / Sora
+  - DOMAIN-SUFFIX,openai.com,AI-US
+  - DOMAIN-SUFFIX,chatgpt.com,AI-US
+  - DOMAIN-SUFFIX,oaistatic.com,AI-US
+  - DOMAIN-SUFFIX,oaiusercontent.com,AI-US
+  - DOMAIN-SUFFIX,chat.com,AI-US
+  - DOMAIN-SUFFIX,sora.com,AI-US
+  - DOMAIN-SUFFIX,openaiapi-site.azureedge.net,AI-US
+  # Claude / Claude Code
+  - DOMAIN-SUFFIX,anthropic.com,AI-US
+  - DOMAIN-SUFFIX,claude.ai,AI-US
+  - DOMAIN-SUFFIX,claude.com,AI-US
+  - DOMAIN-SUFFIX,claudeusercontent.com,AI-US
+  # Muse.ai
+  - DOMAIN-SUFFIX,muse.ai,AI-US
+  # Meta AI / Llama / Facebook
+  - DOMAIN-SUFFIX,meta.ai,AI-US
+  - DOMAIN-SUFFIX,meta.com,AI-US
+  - DOMAIN-SUFFIX,llama.com,AI-US
+  - DOMAIN-SUFFIX,facebook.com,AI-US
+  - DOMAIN-SUFFIX,facebook.net,AI-US
+  - DOMAIN-SUFFIX,fb.com,AI-US
+  - DOMAIN-SUFFIX,fbcdn.net,AI-US
+  - DOMAIN-SUFFIX,fbsbx.com,AI-US
+  - DOMAIN-SUFFIX,cdninstagram.com,AI-US
+  # Spotify
+  - DOMAIN-SUFFIX,spotify.com,AI-US
+  - DOMAIN-SUFFIX,spotifycdn.com,AI-US
+  - DOMAIN-SUFFIX,spotifycdn.net,AI-US
+  - DOMAIN-SUFFIX,scdn.co,AI-US
+  - DOMAIN-SUFFIX,pscdn.co,AI-US
+  - DOMAIN-SUFFIX,spoti.fi,AI-US
+  - DOMAIN-SUFFIX,spotify.net,AI-US
+  - DOMAIN-KEYWORD,spotify,AI-US
+
